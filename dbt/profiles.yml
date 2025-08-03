@@ -1,0 +1,15 @@
+dbt_glue_demo:
+  target: dev
+  outputs:
+    dev:
+      type: glue
+      query_comment: dbt
+      role_arn: "{{ env_var('GLUE_ROLE_ARN') }}"
+      database: dbt_demo
+      location: "{{ env_var('DBT_S3_LOCATION') }}"
+      session_id: "{{ env_var('GLUE_SESSION_ID', 'dbt-session') }}"
+      region: "{{ env_var('AWS_DEFAULT_REGION', 'us-east-1') }}"
+      workers: 2
+      worker_type: G.1X
+      idle_timeout: 10
+      glue_version: "4.0"
