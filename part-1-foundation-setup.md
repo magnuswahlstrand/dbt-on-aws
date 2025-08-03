@@ -20,10 +20,7 @@ Raw/Processed Data   Table Schemas        Spark Execution         SQL Models
 - **Glue Interactive Sessions**: Serverless Spark runtime
 - **dbt-glue**: SQL transformation layer with dependency management
 
-**Cost Structure:**
-- Glue Sessions: ~$0.44/hour per G.1X worker (minimum 1 minute billing)
-- S3 Standard: ~$0.023/GB/month
-- Development usage: <$10/month with proper session management
+
 
 ## Implementation
 
@@ -140,8 +137,6 @@ aws athena start-query-execution \
 **Problem:** Glue sessions timeout during development
 **Solution:** Set appropriate idle timeout (10 minutes) and session provisioning timeout
 
-**Problem:** Forgot sessions running, high AWS costs
-**Solution:** Implement automatic session termination in scripts
 
 ### IAM Permissions
 
@@ -175,16 +170,6 @@ SELECT * FROM dbt_demo.hello_world;
 
 ## Production Considerations
 
-### Performance Tuning
-- Start with G.1X workers (4 vCPU, 16GB RAM) for development
-- Scale to G.2X (8 vCPU, 32GB RAM) for production workloads
-- Implement table materialization with proper partitioning for large datasets
-
-### Cost Optimization
-- Use lifecycle policies on S3 for query results
-- Implement automatic session termination
-- Monitor Glue usage with CloudWatch metrics
-
 ### Security
 - Use least-privilege IAM roles
 - Enable S3 bucket encryption
@@ -196,7 +181,6 @@ Phase 2 will implement:
 - NYC Taxi dataset processing (bronze-silver-gold architecture)
 - Incremental materialization strategies  
 - Data quality testing with dbt tests
-- Performance optimization with partitioning
 - Monitoring and alerting setup
 
 The foundation is proven: dbt connects to Glue, models execute successfully, and results are queryable via Athena. Ready for production data volumes.

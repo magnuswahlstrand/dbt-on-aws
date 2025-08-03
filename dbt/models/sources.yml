@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: nyc_taxi_public
+    description: "NYC Taxi public dataset - using specific Parquet file for testing"
+    tables:
+      - name: yellow_tripdata_2023_01
+        description: "Yellow taxi trip records for January 2023"
+        external:
+          location: "s3://nyc-tlc/trip data/yellow_tripdata_2023-01.parquet"
+        columns:
+          - name: VendorID
+            description: "A code indicating the TPEP provider"
+          - name: tpep_pickup_datetime
+            description: "The date and time when the meter was engaged"
+          - name: tpep_dropoff_datetime
+            description: "The date and time when the meter was disengaged"
+          - name: passenger_count
+            description: "The number of passengers in the vehicle"
+          - name: trip_distance
+            description: "The elapsed trip distance in miles"
+          - name: fare_amount
+            description: "The time-and-distance fare calculated by the meter"
+          - name: total_amount
+            description: "The total amount charged to passengers"

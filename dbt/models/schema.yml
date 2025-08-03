@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: nyc_taxi_raw
+    description: "Raw NYC taxi data from public dataset"
+    columns:
+      - name: VendorID
+        description: "Taxi vendor identifier"
+        tests:
+          - not_null
+      - name: tpep_pickup_datetime
+        description: "Trip pickup datetime"
+        tests:
+          - not_null
+      - name: tpep_dropoff_datetime
+        description: "Trip dropoff datetime"
+        tests:
+          - not_null
+
+  - name: nyc_taxi_clean
+    description: "Cleaned and validated NYC taxi data"
+    columns:
+      - name: pickup_datetime
+        description: "Cleaned pickup datetime"
+        tests:
+          - not_null
+      - name: dropoff_datetime
+        description: "Cleaned dropoff datetime"
+        tests:
+          - not_null
+      - name: fare_amount
+        description: "Fare amount in dollars"
+        tests:
+          - not_null
+      - name: total_amount
+        description: "Total amount charged"
+        tests:
+          - not_null
+      - name: trip_distance
+        description: "Trip distance in miles"
+        tests:
+          - not_null
+      - name: passenger_count
+        description: "Number of passengers"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [1, 2, 3, 4, 5, 6]
+      - name: pickup_date
+        description: "Date of pickup"
+        tests:
+          - not_null
+
+  - name: nyc_taxi_metrics
+    description: "Daily aggregated taxi metrics"
+    columns:
+      - name: date_key
+        description: "Date of metrics"
+        tests:
+          - not_null
+          - unique
+      - name: trip_count
+        description: "Number of trips per day"
+        tests:
+          - not_null
+      - name: avg_fare_amount
+        description: "Average fare amount per day"
+        tests:
+          - not_null
+      - name: total_revenue
+        description: "Total revenue per day"
+        tests:
+          - not_null
