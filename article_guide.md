@@ -1,34 +1,31 @@
 # Article Style Guide
 
-## Tone & Voice
-- **Conversational and casual** - Write like you're explaining to a colleague over coffee
-- **Dry humor welcome** - Especially about the inevitable frustrations of data engineering
-- **Personal and experiential** - Share the real journey, including mistakes and "aha!" moments
-- **Honest about complexity** - Don't pretend things are simple when they're not
+## Target Audience
+Senior engineers who want practical implementation details without fluff.
 
 ## Writing Style
-- Use contractions (don't, won't, can't, etc.)
-- Short paragraphs for readability
-- Real examples over abstract concepts
-- Admit when things go wrong or are confusing
-- Include the human side of technical decisions
+- **Terse and direct** - No unnecessary words
+- **Clear structure** - Logical flow with meaningful headings
+- **Technical precision** - Accurate terminology and specifics
+- **Problem-solution focus** - Lead with issues, follow with fixes
 
-## Humor Guidelines
-- **Dry observations** about technology quirks
-- **Relatable frustrations** that data engineers face
-- **Self-deprecating** about our own mistakes
-- **Avoid sarcasm** that might confuse or alienate
-- **Keep it professional** but not stuffy
+## Content Requirements
+- **Implementation details** - Actual code, configurations, commands
+- **Decision rationale** - Brief explanation of technical choices
+- **Failure scenarios** - What breaks and how to fix it
+- **Cost/performance implications** - Real numbers when relevant
+- **Reproducible examples** - Working code that readers can run
 
-## Technical Content
-- Explain the "why" behind decisions
-- Include failure scenarios and fixes
-- Show actual code/commands that were run
-- Mention costs and practical considerations
-- Don't hide the messy parts
+## Structure Guidelines
+- Start with problem statement
+- Present solution architecture
+- Show implementation with code
+- Address common issues
+- Provide verification steps
 
-## Examples of Good Tone:
-- "After wrestling with AWS IAM permissions for an hour, we discovered..."
-- "The error message was about as helpful as a chocolate teapot..."
-- "Turns out, AWS has strong opinions about naming things..."
-- "This worked on the first try, which immediately made us suspicious..."
+## Avoid
+- Marketing speak or buzzwords
+- Lengthy explanations of basic concepts
+- Unnecessary background or history
+- Philosophical discussions
+- Obvious statements
